@@ -1,6 +1,6 @@
 # Valume Creatif
 
-**Valume Creatif** is a local-first Windows disk space review and conservative cleanup app by **okankrkc**.
+**Katharsis Cleaner** (a name inspired by the Greek word *katharsis*, meaning cleansing) is a local-first Windows disk space review and conservative cleanup app published under **Valume Creatif** by **okankrkc**.
 
 - [LinkedIn](https://www.linkedin.com/in/okankarakoc/)
 - [Live usage and download dashboard](https://okankrkc.github.io/Valume-Creatif/)
@@ -15,7 +15,7 @@ The dashboard reports public GitHub repository figures and release asset downloa
 
 ## What it does
 
-- Turkish desktop UI: choose a folder/drive, scan, sort by file size, and filter by category.
+- Desktop interface available in Turkish, English, Spanish, French, German, Simplified Chinese, and Japanese. Choose a folder/drive, scan, sort by file size, and filter by category.
 - Scans names, paths, sizes, timestamps and attributes only; it does not open file contents or send data anywhere.
 - Does not follow directory junctions or symbolic links. Inaccessible paths are skipped and counted.
 - Marks only files under the current user's Temp folders and NVIDIA DXCache/GLCache as cleanup candidates, and only when older than seven days.
