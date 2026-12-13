@@ -2,6 +2,8 @@
 
 Static, token-free dashboard. It fetches public repository metadata and release assets from GitHub's public REST API in the visitor's browser. The page supports Turkish, English, Spanish, French, German, Simplified Chinese, and Japanese. No backend, cookies, analytics scripts, or per-device identifiers are used.
 
+The dashboard and app use the Katharsis Cleaner brand mark at `assets/katharsis-cleaner.svg`.
+
 ## What the numbers mean
 
 - **Release downloads** sums GitHub's asset download counters. This is a distribution signal, not unique people, installed copies, or active users.
