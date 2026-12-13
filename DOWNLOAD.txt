@@ -1,0 +1,25 @@
+KATHARSIS CLEANER — WINDOWS
+===========================
+
+Katharsis Cleaner is a local disk space review tool by Valume Creatif.
+Choose a folder to inspect files. The app does not read file contents or send
+scan data anywhere. Selected safe temporary/cache candidates go to the
+Windows Recycle Bin only after your confirmation.
+
+START
+-----
+1. Extract this ZIP to a folder you control.
+2. Open KatharsisCleaner.exe.
+3. If Windows or your browser warns that the publisher is unknown, the app is
+   currently unsigned. Do not run it unless you trust the source and have
+   reviewed the source code in the official repository:
+   https://github.com/okankrkc/Valume-Creatif
+
+The source is available in the repository. Personal individual use is free;
+commercial organizational use requires a paid license. The app sends no
+telemetry.
+
+Project: https://github.com/okankrkc/Valume-Creatif
+Dashboard: https://okankrkc.github.io/Valume-Creatif/
+Publisher: https://www.linkedin.com/in/okankarakoc/
+

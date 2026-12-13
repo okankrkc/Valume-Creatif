@@ -1,5 +1,7 @@
 # Valume Creatif
 
+![Katharsis Cleaner logo](dashboard/assets/katharsis-cleaner.svg)
+
 **Katharsis Cleaner** (a name inspired by the Greek word *katharsis*, meaning cleansing) is a local-first Windows disk space review and conservative cleanup app published under **Valume Creatif** by **okankrkc**.
 
 - [LinkedIn](https://www.linkedin.com/in/okankarakoc/)
@@ -27,8 +29,14 @@ The dashboard reports public GitHub repository figures and release asset downloa
 Windows with .NET Framework 4.x compiler and Windows Forms:
 
 ```powershell
-C:\Windows\Microsoft.NET\Framework64\v4.0.30319\csc.exe /nologo /codepage:65001 /target:winexe /out:ValumeCreatif.exe /reference:System.Windows.Forms.dll /reference:System.Drawing.dll /reference:Microsoft.VisualBasic.dll Program.cs
+./build.ps1
 ```
+
+The Windows Actions build produces `Katharsis-Cleaner-Windows.zip` with the app, license, and a plain-language `README.txt`. The executable has a branded icon and Windows product metadata. It is currently unsigned, so Windows or Chrome may show an unknown-publisher warning; the project does not bypass those checks. A trusted code-signing certificate is needed for publisher verification and stronger download reputation.
+
+## Download
+
+Download the latest **Katharsis-Cleaner-Windows** artifact from [GitHub Actions](https://github.com/okankrkc/Valume-Creatif/actions/workflows/build.yml). Extract the ZIP, read `README.txt`, then open `KatharsisCleaner.exe` if you trust the source. The source code is available in this repository for review.
 
 ## MVP scope
 

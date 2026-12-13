@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="title desc">
+  <title id="title">Katharsis Cleaner</title>
+  <desc id="desc">A clean circular sweep and spark in a blue and teal rounded square.</desc>
+  <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#4e83ff"/><stop offset="1" stop-color="#34d0bc"/></linearGradient></defs>
+  <rect x="2" y="2" width="60" height="60" rx="17" fill="url(#g)"/>
+  <path d="M40.6 20.8a17 17 0 1 0 3.6 19.7" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"/>
+  <path d="m43 8 2.8 9.2L55 20l-9.2 2.8L43 32l-2.8-9.2L31 20l9.2-2.8z" fill="#e8fff9"/>
+</svg>
+

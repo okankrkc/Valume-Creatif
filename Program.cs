@@ -7,9 +7,21 @@ using System.Linq;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 using Microsoft.VisualBasic.FileIO;
+using System.Drawing.Drawing2D;
 
 namespace ValumeCreatif
 {
+    sealed class LogoMark : Control
+    {
+        public LogoMark() { Size = new Size(52,52); SetStyle(ControlStyles.UserPaint | ControlStyles.AllPaintingInWmPaint | ControlStyles.OptimizedDoubleBuffer, true); }
+        protected override void OnPaint(PaintEventArgs e)
+        {
+            base.OnPaint(e); var g=e.Graphics; g.SmoothingMode=SmoothingMode.AntiAlias;
+            var box=new Rectangle(2,2,48,48); using(var path=new GraphicsPath()) { path.AddArc(box.X,box.Y,14,14,180,90); path.AddArc(box.Right-14,box.Y,14,14,270,90); path.AddArc(box.Right-14,box.Bottom-14,14,14,0,90); path.AddArc(box.X,box.Bottom-14,14,14,90,90); path.CloseFigure(); using(var b=new LinearGradientBrush(box,Color.FromArgb(79,132,255),Color.FromArgb(52,208,188),35F)) g.FillPath(b,path); }
+            using(var p=new Pen(Color.White,5F)){p.StartCap=LineCap.Round;p.EndCap=LineCap.Round;g.DrawArc(p,12,12,27,27,42,278);}
+            using(var b=new SolidBrush(Color.FromArgb(232,255,249))) g.FillPolygon(b,new PointF[]{new PointF(34,8),new PointF(36,15),new PointF(43,17),new PointF(36,19),new PointF(34,26),new PointF(32,19),new PointF(25,17),new PointF(32,15)});
+        }
+    }
     sealed class FileRow { public string Path, Category, Reason; public long Bytes; public DateTime Modified; public bool Safe; }
 
     sealed class MainForm : Form
@@ -47,8 +59,9 @@ namespace ValumeCreatif
             var shell = new TableLayoutPanel { Dock=DockStyle.Fill, ColumnCount=1, RowCount=4, Padding=new Padding(22), BackColor=BackColor };
             shell.RowStyles.Add(new RowStyle(SizeType.Absolute,72)); shell.RowStyles.Add(new RowStyle(SizeType.Absolute,72)); shell.RowStyles.Add(new RowStyle(SizeType.Percent,100)); shell.RowStyles.Add(new RowStyle(SizeType.Absolute,36)); Controls.Add(shell);
             var head = new Panel { Dock=DockStyle.Fill };
-            head.Controls.Add(new Label { Text="Katharsis Cleaner", Font=new Font("Segoe UI Semibold",22F), ForeColor=Color.White, AutoSize=true, Location=new Point(0,0) });
-            subtitle.Text=""; subtitle.Font=new Font("Segoe UI",9F); subtitle.ForeColor=Color.FromArgb(145,161,184); subtitle.AutoSize=true; subtitle.Location=new Point(3,42); head.Controls.Add(subtitle); shell.Controls.Add(head,0,0);
+            head.Controls.Add(new LogoMark { Location=new Point(0,6) });
+            head.Controls.Add(new Label { Text="Katharsis Cleaner", Font=new Font("Segoe UI Semibold",22F), ForeColor=Color.White, AutoSize=true, Location=new Point(66,0) });
+            subtitle.Text=""; subtitle.Font=new Font("Segoe UI",9F); subtitle.ForeColor=Color.FromArgb(145,161,184); subtitle.AutoSize=true; subtitle.Location=new Point(68,42); head.Controls.Add(subtitle); shell.Controls.Add(head,0,0);
             var bar = new Panel { Dock=DockStyle.Fill, BackColor=Color.FromArgb(27,33,44) };
             SetupButton(scan,"",true); scan.SetBounds(12,16,165,38); scan.Click += async (s,e)=>await ChooseAndScan();
             SetupButton(clean,"",false); clean.SetBounds(185,16,302,38); clean.Enabled=false; clean.Click += (s,e)=>CleanSelected();

@@ -17,8 +17,16 @@ jobs:
       - name: Compile WinForms app
         shell: pwsh
         run: ./build.ps1
+      - name: Package app with instructions
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force -Path package | Out-Null
+          Copy-Item KatharsisCleaner.exe package/
+          Copy-Item DOWNLOAD.txt package/README.txt
+          Copy-Item LICENSE package/
+          Compress-Archive -Path package/* -DestinationPath Katharsis-Cleaner-Windows.zip -Force
       - uses: actions/upload-artifact@v4
         with:
-          name: ValumeCreatif-windows
-          path: ValumeCreatif.exe
+          name: Katharsis-Cleaner-Windows
+          path: Katharsis-Cleaner-Windows.zip
 
